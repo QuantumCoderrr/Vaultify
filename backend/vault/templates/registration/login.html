@@ -15,6 +15,13 @@
 
       <form method="post" class="stack reveal" style="--i:3;gap:18px" novalidate>
         {% csrf_token %}
+        {% if VAULT_DEMO_MODE and VAULT_DEMO_PASSWORD %}
+          <div class="alert alert-info" style="align-items:center">
+            <svg class="icon icon-sm"><use href="#i-info"></use></svg>
+            <span class="grow">Public demo: <b class="mono">{{ VAULT_DEMO_USERNAME }}</b> / <b class="mono">{{ VAULT_DEMO_PASSWORD }}</b>. Data resets on restart.</span>
+            <button type="button" class="btn btn-sm" data-fill-demo data-username="{{ VAULT_DEMO_USERNAME }}" data-password="{{ VAULT_DEMO_PASSWORD }}">Use demo</button>
+          </div>
+        {% endif %}
         {% if lockout_message %}
           <div class="alert alert-warning"><svg class="icon icon-sm"><use href="#i-clock"></use></svg><span>{{ lockout_message }}</span></div>
         {% endif %}

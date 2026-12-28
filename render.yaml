@@ -1,0 +1,28 @@
+# One-click deploy: https://render.com/deploy?repo=https://github.com/QuantumCoderrr/Vaultify
+#
+# Uses SQLite inside the container, which is reset whenever the service
+# restarts or redeploys. That suits a public demo: the demo vault is
+# re-created on every start. For real data, add a Render PostgreSQL database
+# and set DATABASE_URL to its connection string.
+services:
+  - type: web
+    name: vaultify
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: SEED_DEMO
+        value: "true"
+      # Random per deployment; shown on the sign-in page for visitors.
+      - key: VAULT_DEMO_PASSWORD
+        generateValue: true

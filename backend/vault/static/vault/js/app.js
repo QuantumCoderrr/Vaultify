@@ -203,6 +203,24 @@
     } catch (err) { form.submit(); }
   }));
 
+  // ------------------------------------------------------------ public demo sign-in
+  $$("[data-fill-demo]").forEach((btn) => {
+    const fill = () => {
+      const form = btn.closest("form");
+      $("#id_username", form).value = btn.dataset.username;
+      $("#id_password", form).value = btn.dataset.password;
+      form.submit();
+    };
+    btn.addEventListener("click", fill);
+    // ?demo=1 signs in straight away, once: never after an error, never in a loop.
+    const form = btn.closest("form");
+    if (new URLSearchParams(location.search).get("demo") === "1") {
+      history.replaceState(null, "", location.pathname);
+      form.action = location.pathname;
+      if (!$(".alert-danger, .alert-warning", form)) fill();
+    }
+  });
+
   // ------------------------------------------------------------ password fields
   $$("[data-toggle-visibility]").forEach((btn) => btn.addEventListener("click", () => {
     const input = $(btn.dataset.toggleVisibility);

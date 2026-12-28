@@ -52,6 +52,16 @@ Open http://127.0.0.1:8000. You can create an account, or sign in with the demo 
 
 Create an admin user with `python manage.py createsuperuser`. The admin site is at `/admin/` and shows item metadata only, never decrypted secrets.
 
+### Deploy a public demo (free)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/QuantumCoderrr/Vaultify)
+
+Click the button, sign in to Render with GitHub, and press **Apply**. Render reads [`render.yaml`](render.yaml), builds the Dockerfile, and gives you a `https://vaultify-xxxx.onrender.com` link to share.
+
+- **Demo vault:** the demo account is created on every start with a random password that Render generates for your deployment. The sign-in page shows the credentials with a **Use demo** button, and linking to `/login/?demo=1` signs visitors straight in.
+- **Data resets:** the demo uses SQLite inside the container, so signups and changes disappear when the service restarts or redeploys. For real data, add a Render PostgreSQL database and set `DATABASE_URL`, then set `SEED_DEMO=false`.
+- **Cold starts:** free services sleep after 15 minutes without traffic, so the first visit afterwards takes about a minute.
+
 ### Docker
 
 ```bash
@@ -71,6 +81,7 @@ Settings are read from environment variables or a `.env` file. See [`.env.exampl
 | `VAULT_ENCRYPTION_KEY` | derived from `SECRET_KEY` | Comma-separated Fernet keys. The first one encrypts; all of them can decrypt. |
 | `VAULT_SESSION_TIMEOUT` | `1800` | Seconds of inactivity before the vault auto-locks. |
 | `LOGIN_MAX_ATTEMPTS` / `LOGIN_LOCKOUT_SECONDS` | `5` / `300` | Brute-force protection. |
+| `SEED_DEMO` / `VAULT_DEMO_PASSWORD` | `False` / unset | Create the demo vault on start and show its credentials on the sign-in page. The hint only appears when a demo password is set. |
 
 Generate an encryption key:
 
