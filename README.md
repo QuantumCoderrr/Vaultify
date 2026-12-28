@@ -13,18 +13,22 @@
 | 🪄 **Password generator** | Uses Python's `secrets` module to make passwords or passphrases, with live entropy scoring. |
 | 🧾 **Activity log** | Records every sign-in, failed sign-in, reveal, copy, edit, delete and export, with the IP address and time. |
 | 🛡️ **Hardened by default** | Brute-force lockout, sessions that auto-lock when idle, CSRF protection, strict cookies and data scoped to its owner. Secrets never appear in page HTML: they are fetched on demand and hidden again after 20 seconds. |
-| 🗂️ **Organisation** | Categories, tags, favourites, instant search and keyboard shortcuts (`/` search, `n` new item). |
-| 🌗 **Polished UI** | Responsive dark and light themes, built with no frontend build step. |
+| 🗂️ **Organisation** | Categories, tags, favourites, and a command palette (`⌘K` / `Ctrl K`) that searches items and runs actions. |
+| 🖋️ **Considered design** | An editorial "ledger" look: paper and ink, banknote green, serif headings. Secrets "decrypt" with a scramble effect, figures count up, and pages cross-fade. Light and dark themes follow your system, reduced-motion is respected, and there's no frontend build step. |
 | 🔌 **REST API** | Django REST Framework with JWT auth, pagination, throttling and filtering. |
 | 📦 **Export** | Download a decrypted JSON backup after confirming your password. |
 
 <table>
 <tr>
-<td><img src="docs/screenshots/item.png" alt="Item detail"></td>
-<td><img src="docs/screenshots/generator.png" alt="Password generator"></td>
+<td><img src="docs/screenshots/item-dark.png" alt="Item detail, dark theme"></td>
+<td><img src="docs/screenshots/command-palette.png" alt="Command palette"></td>
 </tr>
 <tr>
+<td><img src="docs/screenshots/generator.png" alt="Password generator"></td>
 <td><img src="docs/screenshots/health.png" alt="Security health"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/sign-in.png" alt="Sign in"></td>
 <td><img src="docs/screenshots/landing.png" alt="Landing page"></td>
 </tr>
 </table>

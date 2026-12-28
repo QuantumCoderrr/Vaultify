@@ -1,65 +1,128 @@
 {% extends "vault/public_base.html" %}
-{% block title %}Your secrets, encrypted{% endblock %}
+{% block title %}A private vault for everything you can't afford to lose{% endblock %}
 {% block public %}
-<section class="hero">
-  <div class="fade-up">
-    <span class="eyebrow"><span class="dot"></span> AES-encrypted · Open source · Self-hostable</span>
-    <h1>Every secret.<br><span class="grad-text">One vault.</span></h1>
-    <p class="lead">Vaultify keeps your passwords, payment cards, API keys and private notes encrypted at rest — with a password generator, security health checks and a full audit trail built in.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Create your vault <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
-      <a class="btn btn-lg" href="{% url 'login' %}">Sign in</a>
-    </div>
-    <div class="hero-trust">
-      <span><svg class="icon icon-sm"><use href="#i-lock"></use></svg> Fernet encryption</span>
-      <span><svg class="icon icon-sm"><use href="#i-clock"></use></svg> Auto-lock sessions</span>
-      <span><svg class="icon icon-sm"><use href="#i-code"></use></svg> REST API + JWT</span>
-    </div>
-  </div>
-
-  <div class="mock fade-up" style="animation-delay:.12s" aria-hidden="true">
-    <div class="mock-glow"></div>
-    <div class="mock-window">
-      <div class="mock-bar"><i></i><i></i><i></i></div>
-      <div class="mock-body">
-        <div class="row-between" style="margin-bottom:6px">
-          <div><div class="faint" style="font-size:12px">Security score</div><div style="font-size:26px;font-weight:800">92 <span class="badge badge-success">Excellent</span></div></div>
-          <div class="ring ring-sm" style="--p:92;--c:var(--success)"><div class="ring-value"><b>92</b></div></div>
-        </div>
-        <div class="mock-row"><span class="item-logo cat-login">GH</span><div class="grow"><div class="item-title">GitHub</div><div class="item-sub">dev@vaultify.app</div></div><span class="mock-pw">••••••••</span></div>
-        <div class="mock-row"><span class="item-logo cat-card">VI</span><div class="grow"><div class="item-title">Visa Platinum</div><div class="item-sub">•••• 4242</div></div><span class="badge badge-success">Strong</span></div>
-        <div class="mock-row"><span class="item-logo cat-api_key">OP</span><div class="grow"><div class="item-title">Production API key</div><div class="item-sub">sk_live_…</div></div><span class="mock-pw">••••••••</span></div>
-        <div class="mock-row"><span class="item-logo cat-wifi">HO</span><div class="grow"><div class="item-title">Home Wi-Fi</div><div class="item-sub">Network: Orbit-5G</div></div><span class="badge badge-warning">Fair</span></div>
+<main>
+  <section class="container hero">
+    <div>
+      <span class="eyebrow reveal">Self-hosted password vault · Est. 2026</span>
+      <h1>
+        <span class="line"><span style="--i:0">Keep what</span></span>
+        <span class="line"><span style="--i:1">matters <em>under</em></span></span>
+        <span class="line"><span style="--i:2"><em>lock &amp; key.</em></span></span>
+      </h1>
+      <p class="lead reveal" style="--i:4">Vaultify is a quiet, private vault for passwords, cards, API keys and notes. Every secret is encrypted before it reaches the database, and every access leaves a record.</p>
+      <div class="hero-cta reveal" style="--i:5">
+        <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Open your vault <svg class="icon icon-sm icon-arrow"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn-lg" href="#how">See how it works</a>
+      </div>
+      <div class="hero-meta reveal" style="--i:6">
+        <span><svg class="icon icon-sm"><use href="#i-lock"></use></svg> Encrypted at rest</span>
+        <span><svg class="icon icon-sm"><use href="#i-server"></use></svg> Runs on your server</span>
+        <span><svg class="icon icon-sm"><use href="#i-code"></use></svg> Open source, MIT</span>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="section">
-  <div class="section-head">
-    <h2>Built like a real password manager</h2>
-    <p>Everything you expect from a modern vault, in a clean Django codebase you can read in an afternoon.</p>
-  </div>
-  <div class="features">
-    <div class="card feature"><div class="stat-icon tone-primary"><svg class="icon"><use href="#i-lock"></use></svg></div><h3>Encrypted at rest</h3><p>Secrets and notes are encrypted with Fernet (AES + HMAC) and support zero-downtime key rotation via MultiFernet.</p></div>
-    <div class="card feature"><div class="stat-icon tone-success"><svg class="icon"><use href="#i-pulse"></use></svg></div><h3>Security health</h3><p>Spot weak, reused and stale passwords instantly — reuse is detected with keyed fingerprints, never by decrypting everything.</p></div>
-    <div class="card feature"><div class="stat-icon tone-info"><svg class="icon"><use href="#i-wand"></use></svg></div><h3>Password generator</h3><p>Cryptographically secure passwords and memorable passphrases, with live entropy scoring.</p></div>
-    <div class="card feature"><div class="stat-icon tone-warning"><svg class="icon"><use href="#i-activity"></use></svg></div><h3>Audit trail</h3><p>Every sign-in, reveal, copy, edit and export is logged with IP and timestamp so nothing happens silently.</p></div>
-    <div class="card feature"><div class="stat-icon tone-danger"><svg class="icon"><use href="#i-shield"></use></svg></div><h3>Hardened by default</h3><p>Brute-force lockout, auto-locking sessions, CSRF protection, strict cookies and owner-scoped data access.</p></div>
-    <div class="card feature"><div class="stat-icon tone-primary"><svg class="icon"><use href="#i-code"></use></svg></div><h3>REST API</h3><p>A full Django REST Framework API with JWT auth for building mobile apps, CLIs or browser extensions on top.</p></div>
-  </div>
-</section>
+    <div class="vault-card reveal" style="--i:3" aria-label="Example: secrets being encrypted">
+      <div class="vault-card-head">
+        <span class="label-mono">Ledger · demo vault</span>
+        <span class="badge badge-success"><span class="dot pulse"></span> Sealed</span>
+      </div>
+      <div data-cipher-ledger>
+        <div class="vault-row"><span class="tile tile-sm cat-login">G</span><div class="grow"><div class="k">GitHub</div><div class="v" data-plain="correct-horse-battery-staple">correct-horse-battery-staple</div></div></div>
+        <div class="vault-row"><span class="tile tile-sm cat-card">V</span><div class="grow"><div class="k">Visa · personal</div><div class="v" data-plain="4242 4242 4242 4242 · 12/29">4242 4242 4242 4242 · 12/29</div></div></div>
+        <div class="vault-row"><span class="tile tile-sm cat-api_key">P</span><div class="grow"><div class="k">Payments API</div><div class="v" data-plain="sk_live_51Hx9vKZ2pL7wN3mR8tY">sk_live_51Hx9vKZ2pL7wN3mR8tY</div></div></div>
+        <div class="vault-row"><span class="tile tile-sm cat-wifi">H</span><div class="grow"><div class="k">Home Wi-Fi</div><div class="v" data-plain="Saffron.Harbor.Quill.42">Saffron.Harbor.Quill.42</div></div></div>
+        <div class="vault-row"><span class="tile tile-sm cat-note">R</span><div class="grow"><div class="k">Recovery codes</div><div class="v" data-plain="a1b2-c3d4 · e5f6-g7h8 · i9j0">a1b2-c3d4 · e5f6-g7h8 · i9j0</div></div></div>
+      </div>
+      <div class="vault-card-foot">
+        <span class="label-mono" data-cipher-status>Plaintext in memory</span>
+        <span class="label-mono faint hide-mobile">Fernet · AES-128 · HMAC</span>
+      </div>
+    </div>
+  </section>
 
-<section class="section" style="padding-top:20px">
-  <div class="cta-band">
-    <h2>Lock it down in under a minute.</h2>
-    <p>Create an account and start adding secrets — no credit card, no tracking.</p>
-    <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Get started for free <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+  <div class="container">
+    <div class="spec-strip on-scroll">
+      <span><b>AES-128-CBC</b> encryption</span>
+      <span><b>HMAC-SHA256</b> integrity</span>
+      <span><b>200k</b> PBKDF2 rounds</span>
+      <span><b>Zero</b> plaintext in the database</span>
+      <span><b>MIT</b> licensed</span>
+    </div>
   </div>
-</section>
+
+  <section class="container section" id="features">
+    <div class="section-head">
+      <div class="on-scroll"><span class="eyebrow">What's inside</span><h2>Everything a vault <em>should</em> do. Nothing it shouldn't.</h2></div>
+      <p class="on-scroll" style="--i:1">No trackers, no ad network, no cloud you don't control. Just a careful, readable Django codebase that does six things well.</p>
+    </div>
+    <div class="features">
+      <div class="feature on-scroll" style="--i:0"><span class="n">01</span><h3>Sealed at rest</h3><p>Secrets and notes are encrypted with Fernet, and keys can be rotated without downtime.</p></div>
+      <div class="feature on-scroll" style="--i:1"><span class="n">02</span><h3>Health audit</h3><p>Weak, reused and ageing passwords are flagged, and reuse is spotted without ever decrypting your vault.</p></div>
+      <div class="feature on-scroll" style="--i:2"><span class="n">03</span><h3>Generator</h3><p>Random passwords and memorable passphrases from Python's <code>secrets</code> module, with live entropy.</p></div>
+      <div class="feature on-scroll" style="--i:0"><span class="n">04</span><h3>Audit trail</h3><p>Every sign-in, reveal, copy, edit and export is written down, with time and IP address.</p></div>
+      <div class="feature on-scroll" style="--i:1"><span class="n">05</span><h3>Locks itself</h3><p>Idle sessions close on their own, and repeated wrong passwords lock the door for five minutes.</p></div>
+      <div class="feature on-scroll" style="--i:2"><span class="n">06</span><h3>Built to extend</h3><p>A REST API with JWT auth, ready for a browser extension, a CLI or a mobile app.</p></div>
+    </div>
+  </section>
+
+  <section class="container section" id="how" style="padding-top:0">
+    <div class="section-head">
+      <div class="on-scroll"><span class="eyebrow">How it works</span><h2>Write it once. <em>Forget</em> it safely.</h2></div>
+      <p class="on-scroll" style="--i:1">Plaintext only exists for the moment you need it. The rest of the time, your vault is just ciphertext.</p>
+    </div>
+    <div class="steps">
+      <div class="step on-scroll" style="--i:0"><span class="n">i.</span><h3>You save a secret</h3><p>Type it in, or let the generator write a strong one for you.</p><code>password = "correct-horse-battery-staple"</code></div>
+      <div class="step on-scroll" style="--i:1"><span class="n">ii.</span><h3>It's sealed instantly</h3><p>Encrypted on the server before it's written. The database never holds the original.</p><code>gAAAAABmQ3x9Kp2v…7Hq0wZt==</code></div>
+      <div class="step on-scroll" style="--i:2"><span class="n">iii.</span><h3>Every look is logged</h3><p>Reveal or copy it when you need it. It hides again in 20 seconds, and the access is recorded.</p><code>14:02 · revealed · GitHub · 10.0.0.4</code></div>
+    </div>
+  </section>
+
+  <section class="band" id="security">
+    <div class="container band-grid">
+      <div class="on-scroll">
+        <span class="eyebrow">Security model</span>
+        <h2>Honest about <em>what we protect</em>, and how.</h2>
+        <p class="muted">Vaultify encrypts on the server with a key only you hold. If someone steals the database, they get ciphertext. We'd rather tell you exactly how it works than promise magic.</p>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"></use></svg> Owner-scoped data: no user can ever read another's items</li>
+          <li><svg class="icon"><use href="#i-check"></use></svg> Secrets are never rendered into HTML, only fetched on demand</li>
+          <li><svg class="icon"><use href="#i-check"></use></svg> CSRF protection, strict cookies, HSTS in production</li>
+          <li><svg class="icon"><use href="#i-check"></use></svg> Admins see metadata, never decrypted secrets</li>
+        </ul>
+      </div>
+      <div class="code-card on-scroll" style="--i:1">
+        <div class="code-card-head"><svg class="icon icon-sm"><use href="#i-code"></use></svg> REST API · /api/v1</div>
+<pre><span class="c"># Get a token</span>
+<span class="k">curl</span> -X POST /api/v1/auth/token/ \
+  -d username=<span class="s">jane</span> -d password=<span class="s">••••••</span>
+
+<span class="c"># List items (secrets are never included)</span>
+<span class="k">curl</span> -H <span class="s">"Authorization: Bearer $TOKEN"</span> \
+  /api/v1/items/?category=login
+
+<span class="c"># Decrypt one, on purpose, and leave a record</span>
+<span class="k">curl</span> -H <span class="s">"Authorization: Bearer $TOKEN"</span> \
+  /api/v1/items/42/reveal/</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container cta">
+    <h2 class="on-scroll">Your secrets deserve<br><em>a proper home.</em></h2>
+    <p class="on-scroll" style="--i:1">Create a vault in under a minute. No credit card, no tracking, no lock-in. Export everything whenever you like.</p>
+    <div class="row on-scroll" style="--i:2;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Create your vault <svg class="icon icon-sm icon-arrow"><use href="#i-arrow-right"></use></svg></a>
+      <a class="btn btn-lg" href="{% url 'login' %}">Sign in</a>
+    </div>
+  </section>
+</main>
 
 <footer class="footer">
-  <span>© {% now "Y" %} Vaultify · MIT licensed</span>
-  <span>Made with Django &amp; Django REST Framework</span>
+  <div class="container footer-inner">
+    <a class="brand" href="{% url 'landing' %}" style="font-size:20px">{% include "vault/_mark.html" %} Vaultify</a>
+    <span>Self-hosted · Open source · MIT licensed</span>
+    <span class="mono faint">© {% now "Y" %}</span>
+  </div>
 </footer>
 {% endblock %}

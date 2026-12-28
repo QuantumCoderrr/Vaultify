@@ -1,17 +1,18 @@
 {% extends "vault/app_base.html" %}
 {% block title %}{% if is_new %}New item{% else %}Edit {{ item.title }}{% endif %}{% endblock %}
 {% block content %}
-<a class="btn btn-ghost btn-sm" href="{% if item %}{{ item.get_absolute_url }}{% else %}{% url 'vault:dashboard' %}{% endif %}" style="margin-bottom:16px"><svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg> Back</a>
-<div class="page-head">
+<a class="back" href="{% if item %}{{ item.get_absolute_url }}{% else %}{% url 'vault:dashboard' %}{% endif %}"><svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg> Back</a>
+<div class="page-head reveal">
   <div>
-    <h1 class="page-title">{% if is_new %}Add to your vault{% else %}Edit “{{ item.title }}”{% endif %}</h1>
-    <p class="page-sub">Secrets and notes are encrypted before they touch the database.</p>
+    <span class="eyebrow">{% if is_new %}New entry{% else %}Editing{% endif %}</span>
+    <h1 class="page-title" style="margin-top:14px">{% if is_new %}Add to your <em>vault</em>{% else %}{{ item.title }}{% endif %}</h1>
+    <p class="page-sub">The password and notes are encrypted before they're saved.</p>
   </div>
 </div>
 
-<form method="post" class="card" style="max-width:820px" novalidate>
+<form method="post" class="card reveal" style="--i:1;max-width:820px;padding:30px" novalidate>
   {% csrf_token %}
-  {% for error in form.non_field_errors %}<div class="alert alert-danger" style="margin-bottom:16px">{{ error }}</div>{% endfor %}
+  {% for error in form.non_field_errors %}<div class="alert alert-danger" style="margin-bottom:18px">{{ error }}</div>{% endfor %}
   <div class="form-grid">
     {% include "vault/_field.html" with field=form.title %}
     {% include "vault/_field.html" with field=form.category %}
@@ -20,12 +21,15 @@
     {% include "vault/_field.html" with field=form.secret span=True generate=True %}
     {% include "vault/_field.html" with field=form.notes span=True %}
     {% include "vault/_field.html" with field=form.tags %}
-    <div class="field" style="justify-content:flex-end;padding-bottom:10px">{% include "vault/_field.html" with field=form.favorite %}</div>
+    <div class="field" style="justify-content:flex-end;padding-bottom:11px">{% include "vault/_field.html" with field=form.favorite %}</div>
   </div>
   <hr class="divider">
-  <div class="row" style="justify-content:flex-end">
-    <a class="btn btn-ghost" href="{% if item %}{{ item.get_absolute_url }}{% else %}{% url 'vault:dashboard' %}{% endif %}">Cancel</a>
-    <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-check"></use></svg> {% if is_new %}Save item{% else %}Save changes{% endif %}</button>
+  <div class="row-between wrap">
+    <span class="row faint" style="gap:8px;font-size:13px"><svg class="icon icon-sm"><use href="#i-lock"></use></svg> Sealed with Fernet on save</span>
+    <div class="row">
+      <a class="btn btn-ghost" href="{% if item %}{{ item.get_absolute_url }}{% else %}{% url 'vault:dashboard' %}{% endif %}">Cancel</a>
+      <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-check"></use></svg> {% if is_new %}Save item{% else %}Save changes{% endif %}</button>
+    </div>
   </div>
 </form>
 {% endblock %}

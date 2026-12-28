@@ -323,3 +323,24 @@ def export_vault(request):
     stamp = timezone.now().strftime("%Y%m%d")
     response["Content-Disposition"] = f'attachment; filename="vaultify-export-{stamp}.json"'
     return response
+
+
+@login_required
+def search_api(request):
+    """Item search for the command palette (metadata only, never secrets)."""
+    q = request.GET.get("q", "").strip()
+    items = _user_items(request)
+    if q:
+        items = items.filter(Q(title__icontains=q) | Q(username__icontains=q)
+                             | Q(url__icontains=q) | Q(tags__icontains=q))
+    results = [
+        {
+            "title": i.title,
+            "sub": i.username or i.domain or i.get_category_display(),
+            "url": i.get_absolute_url(),
+            "category": i.category,
+            "initial": i.title[:1].upper(),
+        }
+        for i in items[:8]
+    ]
+    return JsonResponse({"results": results})
