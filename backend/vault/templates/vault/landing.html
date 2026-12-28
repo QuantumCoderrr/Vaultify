@@ -13,7 +13,7 @@
       <p class="lead reveal" style="--i:4">Vaultify is a quiet, private vault for passwords, cards, API keys and notes. Every secret is encrypted before it reaches the database, and every access leaves a record.</p>
       <div class="hero-cta reveal" style="--i:5">
         <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">Open your vault <svg class="icon icon-sm icon-arrow"><use href="#i-arrow-right"></use></svg></a>
-        <a class="btn btn-lg" href="#how">See how it works</a>
+        {% if VAULT_DEMO_MODE and VAULT_DEMO_PASSWORD %}<a class="btn btn-lg" href="{% url 'login' %}?demo=1">Try the live demo</a>{% else %}<a class="btn btn-lg" href="#how">See how it works</a>{% endif %}
       </div>
       <div class="hero-meta reveal" style="--i:6">
         <span><svg class="icon icon-sm"><use href="#i-lock"></use></svg> Encrypted at rest</span>

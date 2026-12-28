@@ -157,6 +157,13 @@ if not DEBUG:
 # is derived from SECRET_KEY (fine for development, set it explicitly in prod).
 VAULT_ENCRYPTION_KEYS = env_list("VAULT_ENCRYPTION_KEY")
 
+# Public demo: create the demo vault on start (see start.sh) and show its
+# credentials on the sign-in page. Deployments should pass a random
+# VAULT_DEMO_PASSWORD (render.yaml generates one); the hint is hidden without it.
+VAULT_DEMO_MODE = env_bool("SEED_DEMO", default=False)
+VAULT_DEMO_USERNAME = os.environ.get("VAULT_DEMO_USERNAME", "demo")
+VAULT_DEMO_PASSWORD = os.environ.get("VAULT_DEMO_PASSWORD", "")
+
 # Login brute-force protection.
 LOGIN_MAX_ATTEMPTS = int(os.environ.get("LOGIN_MAX_ATTEMPTS", 5))
 LOGIN_LOCKOUT_SECONDS = int(os.environ.get("LOGIN_LOCKOUT_SECONDS", 300))

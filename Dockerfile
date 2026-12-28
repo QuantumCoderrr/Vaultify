@@ -9,5 +9,6 @@ RUN pip install --no-cache-dir -r requirements.txt "psycopg[binary]>=3.1"
 COPY backend/ .
 RUN DEBUG=False SECRET_KEY=build-only python manage.py collectstatic --noinput
 
+# Hosts such as Render set $PORT; default to 8000 elsewhere.
 EXPOSE 8000
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn vaultify.wsgi:application --bind 0.0.0.0:8000 --workers 3"]
+CMD ["sh", "start.sh"]

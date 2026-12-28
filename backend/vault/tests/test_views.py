@@ -157,3 +157,15 @@ class SearchApiTests(TestCase):
 
     def test_search_requires_login(self):
         self.assertEqual(self.client.get(reverse("vault:search_api")).status_code, 302)
+
+
+class DemoModeTests(TestCase):
+    def test_demo_hint_only_in_demo_mode(self):
+        self.assertNotContains(self.client.get(reverse("login")), "Public demo")
+        with self.settings(VAULT_DEMO_MODE=True, VAULT_DEMO_PASSWORD=""):
+            self.assertNotContains(self.client.get(reverse("login")), "Public demo")
+        with self.settings(VAULT_DEMO_MODE=True, VAULT_DEMO_PASSWORD="random-demo-pass"):
+            res = self.client.get(reverse("login"))
+            self.assertContains(res, "Public demo")
+            self.assertContains(res, "random-demo-pass")
+            self.assertContains(self.client.get(reverse("landing")), "Try the live demo")
