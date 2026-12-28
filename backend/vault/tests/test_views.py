@@ -139,3 +139,21 @@ class WebViewTests(TestCase):
         call_command("seed_demo", "--password", "demo-pass-123456", verbosity=0)
         demo = get_user_model().objects.get(username="demo")
         self.assertGreaterEqual(demo.vault_items.count(), 8)
+
+
+class SearchApiTests(TestCase):
+    def test_search_is_scoped_and_hides_secrets(self):
+        User = get_user_model()
+        alice = User.objects.create_user("alice", password=PASSWORD)
+        bob = User.objects.create_user("bob", password=PASSWORD)
+        for owner, title in ((alice, "GitHub"), (bob, "GitLab")):
+            item = VaultItem(user=owner, title=title)
+            item.secret = "top-secret-value"
+            item.save()
+        self.client.login(username="alice", password=PASSWORD)
+        data = json.loads(self.client.get(reverse("vault:search_api"), {"q": "git"}).content)
+        self.assertEqual([r["title"] for r in data["results"]], ["GitHub"])
+        self.assertNotIn("top-secret-value", json.dumps(data))
+
+    def test_search_requires_login(self):
+        self.assertEqual(self.client.get(reverse("vault:search_api")).status_code, 302)

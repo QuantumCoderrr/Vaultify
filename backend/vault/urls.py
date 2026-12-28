@@ -19,4 +19,5 @@ urlpatterns = [
     path("account/export/", views.export_vault, name="export"),
     path("tools/generate/", views.generate_api, name="generate_api"),
     path("tools/strength/", views.strength_api, name="strength_api"),
+    path("search.json", views.search_api, name="search_api"),
 ]

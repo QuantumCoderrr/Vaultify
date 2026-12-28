@@ -1,27 +1,31 @@
-{% extends "vault/public_base.html" %}
-{% block title %}Create account{% endblock %}
-{% block public %}
-<div class="auth-wrap">
-  <div class="auth-card fade-up">
-    <div class="card">
-      <div class="stat-icon tone-success" style="margin-bottom:18px"><svg class="icon"><use href="#i-shield"></use></svg></div>
-      <h1>Create your vault</h1>
-      <p class="muted" style="margin:6px 0 24px">Choose a strong master password — it's the one key to everything.</p>
+{% extends "vault/base.html" %}
+{% block title %}Create your vault{% endblock %}
+{% block body %}
+<div class="auth">
+  {% include "vault/_auth_side.html" with quote="One strong password.<br><em>Then never another</em> to remember." %}
+  <main class="auth-main">
+    <div class="row-between">
+      <a class="back" href="{% url 'landing' %}" style="margin:0"><svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg> Home</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"><svg class="icon"><use href="#i-moon"></use></svg></button>
+    </div>
+    <div class="auth-form">
+      <span class="eyebrow reveal">New vault</span>
+      <h1 class="reveal" style="--i:1;margin-top:16px">Create your vault</h1>
+      <p class="sub reveal" style="--i:2">Choose a master password you'll remember. It's the one key to everything.</p>
 
-      <form method="post" class="stack" novalidate>
+      <form method="post" class="stack reveal" style="--i:3;gap:18px" novalidate>
         {% csrf_token %}
         {% for error in form.non_field_errors %}
-          <div class="alert alert-danger"><svg class="icon"><use href="#i-alert"></use></svg><span>{{ error }}</span></div>
+          <div class="alert alert-danger"><svg class="icon icon-sm"><use href="#i-alert"></use></svg><span>{{ error }}</span></div>
         {% endfor %}
         {% include "vault/_field.html" with field=form.username %}
         {% include "vault/_field.html" with field=form.email %}
         {% include "vault/_field.html" with field=form.password1 %}
         {% include "vault/_field.html" with field=form.password2 %}
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Create vault <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create vault <svg class="icon icon-sm icon-arrow"><use href="#i-arrow-right"></use></svg></button>
       </form>
-      <hr class="divider">
-      <p class="muted" style="text-align:center;font-size:14px">Already have a vault? <a class="grad-text" style="font-weight:700" href="{% url 'login' %}">Sign in</a></p>
+      <p class="muted reveal" style="--i:4;margin-top:26px;font-size:14px">Already have one? <a class="link link-accent" href="{% url 'login' %}">Sign in</a></p>
     </div>
-  </div>
+  </main>
 </div>
 {% endblock %}

@@ -1,21 +1,29 @@
 {% load static %}<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vaultify — an encrypted vault for your passwords, cards, notes and API keys.">
-  <title>{% block title %}Vaultify{% endblock %} · Vaultify</title>
+  <meta name="description" content="Vaultify — a private, self-hosted vault for passwords, cards, keys and notes. Encrypted at rest, audited by default.">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e100e" media="(prefers-color-scheme: dark)">
+  <title>{% block title %}Vaultify{% endblock %} — Vaultify</title>
   <script>
-    try { var t = localStorage.getItem("vaultify-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = localStorage.getItem("vaultify-theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+    })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M16 7l7 2.6v5.6c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V9.6z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2315140f'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23f3f0e8' stroke-width='2'/><circle cx='16' cy='16' r='2.4' fill='%23a8824a'/><path d='M16 13.5V9.5' stroke='%23f3f0e8' stroke-width='2' stroke-linecap='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'vault/css/app.css' %}">
   {% block head %}{% endblock %}
 </head>
-<body data-strength-url="{% url 'vault:strength_api' %}" data-generate-url="{% url 'vault:generate_api' %}" class="{% block body_class %}{% endblock %}">
+<body data-strength-url="{% url 'vault:strength_api' %}" data-generate-url="{% url 'vault:generate_api' %}"{% if user.is_authenticated %} data-search-url="{% url 'vault:search_api' %}"{% endif %} class="{% block body_class %}{% endblock %}">
   {% include "vault/_icons.html" %}
   {% block body %}{% endblock %}
 
@@ -30,11 +38,11 @@
 
   <dialog class="modal" id="confirm-modal">
     <div class="modal-body">
-      <div class="modal-icon tone-danger"><svg class="icon icon-lg"><use href="#i-alert"></use></svg></div>
-      <h3 data-modal-title style="font-size:19px">Are you sure?</h3>
-      <p class="muted" data-modal-text style="margin:8px 0 22px"></p>
+      <span class="label-mono" style="color:var(--danger)">Irreversible</span>
+      <h3 data-modal-title style="margin-top:10px">Are you sure?</h3>
+      <p class="muted" data-modal-text style="margin:10px 0 24px"></p>
       <div class="row" style="justify-content:flex-end">
-        <button type="button" class="btn" data-modal-cancel>Cancel</button>
+        <button type="button" class="btn btn-ghost" data-modal-cancel>Cancel</button>
         <button type="button" class="btn btn-danger" data-modal-ok>Delete</button>
       </div>
     </div>

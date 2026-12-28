@@ -2,32 +2,33 @@
 {% load vault_tags %}
 {% block title %}Activity log{% endblock %}
 {% block content %}
-<div class="page-head">
+<div class="page-head reveal">
   <div>
-    <h1 class="page-title">Activity log</h1>
-    <p class="page-sub">A tamper-evident trail of everything that happens in your vault.</p>
+    <span class="eyebrow">Audit trail</span>
+    <h1 class="page-title" style="margin-top:14px">Activity</h1>
+    <p class="page-sub">Every sign-in, reveal, copy, change and export, in order.</p>
   </div>
 </div>
 
-<div class="filters">
-  <a class="chip {% if not active_action %}is-active{% endif %}" href="{% url 'vault:activity' %}">All</a>
+<div class="filters reveal" style="--i:1">
+  <a class="chip {% if not active_action %}is-active{% endif %}" href="{% url 'vault:activity' %}">Everything</a>
   {% for value, label in actions %}
     <a class="chip {% if active_action == value %}is-active{% endif %}" href="?action={{ value }}">{{ label }}</a>
   {% endfor %}
 </div>
 
-<div class="card">
+<div class="card card-flush reveal" style="--i:2">
   {% if page.object_list %}
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>Event</th><th>Item</th><th class="hide-mobile">IP address</th><th>When</th></tr></thead>
+        <thead><tr><th class="label-mono">Event</th><th class="label-mono">Item</th><th class="label-mono hide-mobile">IP address</th><th class="label-mono" style="text-align:right">When</th></tr></thead>
         <tbody>
           {% for log in page %}
             <tr>
               <td><span class="row" style="gap:10px"><span class="tl-icon tone-{{ log.tone }}"><svg class="icon"><use href="#i-{{ log.action|action_icon }}"></use></svg></span>{{ log.get_action_display }}</span></td>
-              <td>{% if log.item %}<a href="{{ log.item.get_absolute_url }}">{{ log.item_title }}</a>{% else %}<span class="muted">{{ log.item_title|default:"—" }}</span>{% endif %}</td>
-              <td class="hide-mobile mono muted" style="font-size:13px">{{ log.ip_address|default:"—" }}</td>
-              <td class="muted" title="{{ log.created_at }}">{{ log.created_at|timesince }} ago</td>
+              <td>{% if log.item %}<a class="link" href="{{ log.item.get_absolute_url }}">{{ log.item_title }}</a>{% else %}<span class="faint">{{ log.item_title|default:"—" }}</span>{% endif %}</td>
+              <td class="hide-mobile mono muted" style="font-size:12.5px">{{ log.ip_address|default:"—" }}</td>
+              <td class="mono faint" style="font-size:12.5px;text-align:right;white-space:nowrap" title="{{ log.created_at }}">{{ log.created_at|date:"j M · H:i" }}</td>
             </tr>
           {% endfor %}
         </tbody>
@@ -36,12 +37,12 @@
     {% if page.has_other_pages %}
       <div class="pagination">
         {% if page.has_previous %}<a class="btn btn-sm" href="?page={{ page.previous_page_number }}{% if active_action %}&action={{ active_action }}{% endif %}"><svg class="icon icon-sm"><use href="#i-arrow-left"></use></svg> Newer</a>{% endif %}
-        <span class="muted" style="font-size:13px">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        <span class="label-mono">{{ page.number }} / {{ page.paginator.num_pages }}</span>
         {% if page.has_next %}<a class="btn btn-sm" href="?page={{ page.next_page_number }}{% if active_action %}&action={{ active_action }}{% endif %}">Older <svg class="icon icon-sm"><use href="#i-arrow-right"></use></svg></a>{% endif %}
       </div>
     {% endif %}
   {% else %}
-    <div class="empty"><div class="empty-art"><svg class="icon"><use href="#i-activity"></use></svg></div><h3>No activity yet</h3></div>
+    <div class="empty"><span class="tile tile-lg cat-note"><svg class="icon icon-lg"><use href="#i-activity"></use></svg></span><h3>Nothing recorded yet</h3></div>
   {% endif %}
 </div>
 {% endblock %}

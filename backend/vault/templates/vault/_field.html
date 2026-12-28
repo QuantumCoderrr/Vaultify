@@ -7,20 +7,19 @@
       <div class="input-group">
         {{ field }}
         <div class="input-actions">
-          {% if generate %}<button type="button" class="icon-btn" data-generate-into="#{{ field.id_for_label }}" title="Generate password" aria-label="Generate password"><svg class="icon"><use href="#i-wand"></use></svg></button>{% endif %}
+          {% if generate %}<button type="button" class="icon-btn" data-generate-into="#{{ field.id_for_label }}" title="Generate a strong password" aria-label="Generate password"><svg class="icon"><use href="#i-wand"></use></svg></button>{% endif %}
           <button type="button" class="icon-btn" data-toggle-visibility="#{{ field.id_for_label }}" title="Show / hide" aria-label="Show or hide password"><svg class="icon"><use href="#i-eye"></use></svg></button>
         </div>
       </div>
       {% if "data-strength" in field.field.widget.attrs %}
         <div data-meter-for="{{ field.id_for_label }}">
-          <div class="meter" data-score=""><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="meter-label" style="margin-top:6px"><span data-meter-label>Strength</span><span data-meter-hint></span></div>
+          <div class="meter" data-score=""><i></i></div>
+          <div class="meter-label"><span data-meter-label>Strength</span><span data-meter-hint></span></div>
         </div>
       {% endif %}
     {% else %}
       {{ field }}
     {% endif %}
-    {% if field.help_text and show_help %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
   {% endif %}
   {{ field.errors }}
 </div>
